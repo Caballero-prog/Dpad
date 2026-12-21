@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/net", "crates/cli", "src-tauri"]
+
+[workspace.package]
+version = "1.2.0"
+edition = "2024"
+rust-version = "1.94"
+
+# Emulators are unusably slow unoptimised: optimise every dependency fully in
+# dev builds, and our own code lightly so it still rebuilds quickly.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# https://tauri.app/concept/size/#cargo-configuration
+# No `panic = "abort"`: the crash guard (FerroBoy's docs/PLAN.md, section 8) needs
+# panics to unwind so it can catch them and keep the app running.
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true

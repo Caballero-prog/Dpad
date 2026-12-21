@@ -1,0 +1,15 @@
+[package]
+name = "dpad-cli"
+description = "Headless runner: runs a ROM for N frames and saves a screenshot"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+dpad-core = { path = "../core" }
+# The link cable between two Dpads (dpad-link --host / --join).
+dpad-net = { path = "../net" }
+# Writes --screenshot files.
+png = "0.18"
+# Prints the core's warnings (unhandled instructions, registers) to the terminal.
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "ansi"] }

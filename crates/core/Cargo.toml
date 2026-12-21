@@ -1,0 +1,14 @@
+[package]
+name = "dpad-core"
+description = "Dpad's Game Boy Advance emulator core (no UI code)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# Save states: everything in the GBA to and from bytes.
+postcard = { version = "1.2.0", default-features = false, features = ["alloc"] }
+serde = { version = "1.0.230", features = ["derive"] }
+# Warnings go to whoever listens (the app's log file, the CLI's output), and
+# cost almost nothing when no one does.
+tracing = "0.1"

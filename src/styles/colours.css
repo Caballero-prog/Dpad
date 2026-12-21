@@ -1,0 +1,87 @@
+/* Every colour in Dpad, named by its job. Nothing else in the app may name a
+   colour of its own, so the dark look is only a second set here.
+   Slate and coral are Tailwind's. Contrast: docs/plan.md, "Look". */
+:root {
+  color-scheme: light;
+
+  --background: #f8fafc; /* Slate 50: the window */
+  --surface: #e2e8f0; /* Slate 200: the handheld, a game without a cover */
+  --menu: #f8fafc; /* Slate 50: a menu or panel over something else */
+  --line: #cbd5e1; /* Slate 300: between parts, around what isn't chosen */
+  --outline: #64748b; /* Slate 500: around the search box, slider track */
+  --control: #e2e8f0; /* Slate 200: buttons */
+  --control-hover: #cbd5e1; /* Slate 300 */
+  --icon: #334155; /* Slate 700: icons on their own */
+  --scrollbar: #94a3b8; /* Slate 400; under the mouse it is as dark as --outline */
+  --set: #334155; /* Slate 700: a setting that is on, a button whose menu is open */
+  --on-set: #ffffff;
+  --on-set-quiet: #cbd5e1; /* Slate 300: the key in a hint */
+
+  /* The handheld. */
+  --button: #475569; /* Slate 600: the cross and B */
+  --on-button: #ffffff;
+  --arrow: #e2e8f0; /* Slate 200: the cross's arrows */
+  --pill: #64748b; /* Slate 500: Select and Start */
+  --button-held: #1e293b; /* Slate 800: any of them held down */
+  --accent-held: #e11d48; /* A held down */
+  --speaker: #94a3b8; /* Slate 400 */
+  --logo: #1e293b; /* Slate 800 */
+  --frame: #1e293b; /* Slate 800: around the handheld's screen */
+  --screen: #0f172a; /* Slate 900: the handheld's screen before the first picture */
+  --grid: rgb(15 23 42 / 0.3); /* between the pixels, in the look "GBA screen" */
+  --surround: #000000; /* around the game in full screen */
+
+  /* The little scene that shows each Screen look. */
+  --scene-sky: #8ecae6;
+  --scene-hill: #74b77a;
+  --scene-ground: #3f7d56;
+  --scene-sun: #fde68a;
+
+  --text: #0f172a; /* Slate 900 */
+  --text-quiet: #475569; /* Slate 600: small text, icons */
+
+  --accent: #f43f5e; /* coral: the chosen item, the main button, A, the power light */
+  --accent-hover: #fb7185; /* the main button under the mouse */
+  --on-accent: #0f172a; /* never white: too little contrast */
+
+  --veil: rgb(15 23 42 / 0.5); /* over the handheld, behind a menu */
+}
+
+/* The dark look (a switch in Settings). What isn't here stays as it is. */
+:root.dark {
+  color-scheme: dark;
+  --background: #0f172a; /* Slate 900; the same in src-tauri/src/window.rs */
+  --surface: #1e293b; /* Slate 800 */
+  --menu: #1e293b; /* lighter than the window, or it would melt into the veil */
+  --line: #334155;
+  --outline: #64748b;
+  --control: #273449; /* between Slate 800 and 700 */
+  --control-hover: #3b4a61;
+  --icon: #94a3b8;
+  --accent: #fb7185;
+  --accent-hover: #fda4af;
+  --accent-held: #f43f5e;
+  --scrollbar: #475569;
+  --set: #cbd5e1;
+  --on-set: #0f172a;
+  --on-set-quiet: #475569;
+  --button: #64748b;
+  --on-button: #ffffff;
+  --arrow: #f1f5f9;
+  --pill: #64748b;
+  --button-held: #475569;
+  --speaker: #475569;
+  --logo: #e2e8f0;
+  --frame: #020617; /* Slate 950 */
+  --screen: #000000;
+  --text: #f1f5f9;
+  --text-quiet: #94a3b8;
+  --veil: rgb(2 6 23 / 0.65);
+}
+
+/* On a menu, which is lighter than the window, these are lighter too. */
+.dark .menu {
+  --line: #475569; /* Slate 600 */
+  --control: #334155; /* Slate 700 */
+  --control-hover: #475569;
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/
+
+# Never games, BIOS files or saves: only the open-source test ROMs.
+*.gba
+*.sav
+*.bios
+*.state
+!test-roms/jsmolka/*.gba
+
+# Signing keys never go in (step 9).
+*.key

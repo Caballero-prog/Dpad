@@ -1,0 +1,9 @@
+[package]
+name = "dpad-net"
+description = "The link cable between two Dpads on a home network: only the buttons travel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+dpad-core = { path = "../core" }

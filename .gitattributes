@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.gba binary
+*.ico binary
+*.png binary
