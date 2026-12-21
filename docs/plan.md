@@ -346,7 +346,8 @@ trying it, and a pause.
 | 7 (built 2026-12-19) | **Settings and Screen look** | Every setting works at once and is kept |
 | 8 (built 2026-12-19) | **Gamepad** on every screen, with button hints | The whole app works with only a pad |
 | 9a (built 2026-12-21) | **Installer:** for the Windows user only, no admin; version 1.0.0 | Dpad installs, starts from the Start menu, and uninstalls without touching the games or saves |
-| 9b, 9c (postponed) | **Updates:** GitHub, the signing key, a test update | An installed Dpad updates itself |
+| 9b (built 2026-12-21) | **Updates:** the signing key, the Update button and the "Look for updates" switch; version 1.3.0 | A signed installer and its signature are built |
+| 9c | **The first release** on GitHub, then a test update (1.3.1) | An installed 1.3.0 shows "Update to 1.3.1" and updates itself |
 
 **The new design** (agreed 2026-12-19), one screen at a time. After each, the user
 compares it with its drawing before the next one starts.
@@ -391,6 +392,24 @@ Notes on steps 1 to 9:
   Published 2026-12-21 on GitHub (public, MIT) with a fresh history: the old one
   had the user's email address; commits now use GitHub's private address. Keep the signing key outside the project, with a backup.
 - v2's app code is for looking things up, not for copying whole screens.
+- **Updates** (built 2026-12-21): when Dpad starts, if "Look for updates" (in
+  About; on at first) is on, it asks GitHub for `latest.json` of the newest
+  release. A newer version shows "Update to 1.3.1" at the top of the Library;
+  nothing happens without that click. Dpad installs only an update signed with
+  its own key. The key is `C:\Users\<user>\.tauri\dpad.key`, outside the
+  project, with no password; keep a backup (a USB stick). Losing it means no
+  more updates; it must never be committed.
+
+## Releasing
+
+1. Raise the version in `package.json`, `package-lock.json` (twice) and
+   `Cargo.toml`; commit and push.
+2. Build signed: `TAURI_SIGNING_PRIVATE_KEY=<path to dpad.key>`,
+   `TAURI_SIGNING_PRIVATE_KEY_PASSWORD=` (empty), then `npx tauri build`.
+3. `node scripts/latest-json.mjs "What changed."` writes `latest.json` beside
+   the installer in `target\release\bundle\nsis`.
+4. On GitHub: Releases, Draft a new release, tag `v<version>`, upload
+   `Dpad_<version>_x64-setup.exe` and `latest.json`, Publish.
 
 ## Good to know
 

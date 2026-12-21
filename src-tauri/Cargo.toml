@@ -32,3 +32,4 @@ gilrs = "0.11"
 png = "0.18"
 # Deleted saves go to the Recycle Bin.
 trash = "5.4.0"
+tauri-plugin-updater = "2.14.1"

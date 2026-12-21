@@ -11,6 +11,7 @@ mod pad;
 mod settings;
 mod sound;
 mod states;
+mod update;
 mod window;
 
 use std::time::Duration;
@@ -19,6 +20,7 @@ use tauri::{Manager, WindowEvent};
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
             library::library,
             library::cover,
@@ -51,6 +53,7 @@ fn main() {
             settings::set_look,
             settings::set_dark,
             settings::set_fast_forward,
+            settings::set_updates,
             settings::set_keys,
             settings::set_pad,
             logs::open_logs,
@@ -59,6 +62,8 @@ fn main() {
             states::state_picture,
             states::save_state,
             states::load_state,
+            update::find_update,
+            update::install_update,
             window::fit_window,
             window::set_full_screen
         ])
@@ -73,6 +78,7 @@ fn main() {
         .manage(game::OpenGame::default())
         .manage(window::GameWindow::default())
         .manage(pad::Now::default())
+        .manage(update::Found::default())
         .setup(|app| {
             logs::init(&app.path().app_log_dir()?);
             pad::start(app.handle().clone());

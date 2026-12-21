@@ -25,6 +25,8 @@ pub struct Settings {
     pub muted: bool,
     /// The dark look of Dpad itself.
     pub dark: bool,
+    /// Ask GitHub for a newer Dpad when it starts.
+    pub updates: bool,
     // Only the page uses the rest (src/settings/kept.svelte.ts).
     /// The order of the Library's games.
     sort: String,
@@ -45,6 +47,7 @@ impl Default for Settings {
             volume: 100,
             muted: false,
             dark: false,
+            updates: true,
             sort: "played".into(),
             look: "sharp".into(),
             fast_forward: 2,
@@ -128,6 +131,11 @@ pub fn set_look(look: String, app: AppHandle) -> Result<(), String> {
 pub fn set_dark(dark: bool, app: AppHandle, window: WebviewWindow) -> Result<(), String> {
     window::colour(&window, dark);
     change(&app, |settings| settings.dark = dark)
+}
+
+#[tauri::command]
+pub fn set_updates(updates: bool, app: AppHandle) -> Result<(), String> {
+    change(&app, |settings| settings.updates = updates)
 }
 
 #[tauri::command]

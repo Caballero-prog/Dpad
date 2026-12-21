@@ -37,6 +37,7 @@
     resetKeys,
     resetPad,
     setDark,
+    setUpdates,
     setFastForward,
     setKey,
     setLook,
@@ -376,6 +377,19 @@
               <small class="line">Logs stay on this PC. Nothing is sent anywhere.</small>
             </span>
             <button class="button" onclick={() => run(openLogs())}><IconLogs size={20} />Open logs</button>
+          </div>
+          <div class="row">
+            <span class="words" id="updates">
+              Look for updates
+              <small class="line">When Dpad starts, it asks GitHub for a newer version. Nothing else is sent.</small>
+            </span>
+            <button
+              class="switch"
+              role="switch"
+              aria-checked={settings.updates}
+              aria-labelledby="updates"
+              onclick={() => run(setUpdates(!settings.updates))}
+            ></button>
           </div>
         </section>
       {/if}

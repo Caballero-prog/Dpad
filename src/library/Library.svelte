@@ -14,6 +14,7 @@
   import IconPlay from '@tabler/icons-svelte-runes/icons/player-play-filled'
   import IconRename from '@tabler/icons-svelte-runes/icons/pencil'
   import IconSearch from '@tabler/icons-svelte-runes/icons/search'
+  import IconUpdate from '@tabler/icons-svelte-runes/icons/download'
   import IconSettings from '@tabler/icons-svelte-runes/icons/adjustments-horizontal'
   import IconSort from '@tabler/icons-svelte-runes/icons/arrows-sort'
   import { getCurrentWebview } from '@tauri-apps/api/webview'
@@ -26,7 +27,7 @@
   import Logo from '../Logo.svelte'
   import Menu from '../Menu.svelte'
   import { moreButton, onNav, type Nav } from '../pad.svelte'
-  import { setSort, settings } from '../settings/kept.svelte'
+  import { findUpdate, installUpdate, setSort, settings } from '../settings/kept.svelte'
   import { frame, toggleFullScreen } from '../window.svelte'
   import Card from './Card.svelte'
   import Continue from './Continue.svelte'
@@ -81,6 +82,9 @@
     { what: 'rename' | 'delete'; game: Game } | { what: 'restore'; game: Game; earlier: Earlier } | null
   >(null)
   let newName = $state('')
+  /** A newer Dpad, e.g. "1.3.0"; null if none. */
+  let update = $state<string | null>(null)
+  let updating = $state(false)
 
   let main: HTMLElement
   let grid = $state<HTMLElement>()
@@ -278,6 +282,16 @@
     }
   }
 
+  async function install() {
+    updating = true
+    try {
+      await installUpdate()
+    } catch (e) {
+      updating = false
+      show(e)
+    }
+  }
+
   const changeOrder = () => setSort(settings.sort === 'name' ? 'played' : 'name').catch(show)
 
   /** Moves the choice, or between the buttons above the games, row by row. */
@@ -367,6 +381,7 @@
 
   onMount(() => {
     load().then(coversLoaded).then(onready)
+    findUpdate().then((version) => (update = version))
     const drops = getCurrentWebview().onDragDropEvent(({ payload }) => {
       dropping = payload.type === 'enter' || payload.type === 'over'
       if (payload.type === 'drop' && payload.paths.length) changeFolder(useFolder(payload.paths[0]))
@@ -385,6 +400,11 @@
 <main class:dropping bind:this={main}>
   <Bar>
     <h1><Logo /></h1>
+    {#if update}
+      <button class="button main update" disabled={updating} onclick={install}>
+        <IconUpdate size={18} />{updating ? 'Updating…' : `Update to ${update}`}
+      </button>
+    {/if}
     {#if games?.length}
       <IconButton
         icon={frame.fullScreen ? IconLeave : IconFullScreen}
@@ -514,6 +534,12 @@
   .dropping {
     outline: 3px solid var(--set);
     outline-offset: -3px;
+  }
+
+  .update {
+    height: 34px;
+    padding: 0 14px;
+    margin-right: 8px;
   }
 
   h1 {

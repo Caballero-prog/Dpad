@@ -28,6 +28,8 @@ interface Settings {
   look: Look
   /** The dark look of Dpad itself. */
   dark: boolean
+  /** Ask GitHub for a newer Dpad when it starts. */
+  updates: boolean
   /** How many times as fast: 2, 3 or 4. */
   fast_forward: number
   keys: Keys
@@ -57,6 +59,7 @@ export const settings = $state<Settings>({
   sort: 'played',
   look: 'sharp',
   dark: false,
+  updates: true,
   fast_forward: 2,
   keys: usualKeys,
   pad: {},
@@ -85,6 +88,11 @@ export function setSort(sort: Sort) {
 export function setLook(look: Look) {
   settings.look = look
   return invoke('set_look', { look })
+}
+
+export function setUpdates(updates: boolean) {
+  settings.updates = updates
+  return invoke('set_updates', { updates })
 }
 
 export function setDark(dark: boolean) {
@@ -157,3 +165,9 @@ export function padAction(button: string): PadAction | undefined {
 }
 
 export const openLogs = () => invoke('open_logs')
+
+let looked: Promise<string | null> | undefined
+/** A newer Dpad on GitHub, e.g. "1.3.0"; null if none. Asked once while Dpad runs. */
+export const findUpdate = () => (looked ??= invoke<string | null>('find_update').catch(() => null))
+/** Installs it; Dpad then starts again. Fails with a sentence to show. */
+export const installUpdate = () => invoke('install_update')
