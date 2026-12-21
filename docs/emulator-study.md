@@ -1,6 +1,6 @@
 # Emulator study (for v3)
 
-How five emulators are built and laid out, and what Ferroboy v3 takes from them.
+How five emulators are built and laid out, and what Dpad (v3) takes from them.
 Sources and apps were kept in a folder outside the project. Finished 2026-12-18; the result is
 "What v3 takes" at the end.
 
@@ -15,9 +15,9 @@ Sources and apps were kept in a folder outside the project. Finished 2026-12-18;
 | **Library** | Optional, off by default: list or tree, SQLite | none | A game list (table or cover grid) plus Big Picture | Playlists, scanned per system, with thumbnails from an online database | A recent-games list with sort |
 | **Settings stored** | `AppData\Roaming\mGBA` (`config.ini`), or next to the exe with `portable.ini` | command line | `Documents\DuckStation` or `AppData\Local\DuckStation`, or next to the exe with `portable.txt` | `retroarch.cfg` next to the exe | `AppData\Roaming\Sky\SkyEmu` |
 
-Ferroboy v2, for comparison: a Rust core crate; a Tauri + Svelte app; sound
+v2, for comparison: a Rust core crate; a Tauri + Svelte app; sound
 drives the timing (the sound card asks for samples and the core runs to fill
-them); a Library of covers; `AppData\Roaming\Ferroboy`.
+them); a Library of covers; its own folder in `AppData\Roaming`.
 
 ## Size and memory (measured 2026-12-12)
 
@@ -25,38 +25,38 @@ Memory is the private working set, as Task Manager shows it, summed over all of
 an app's processes, 10 s after opening, with no game running. (Don't sum the
 plain working set: it counts memory the processes share once per process.)
 
-| | Ferroboy v2 | mGBA | SkyEmu | DuckStation | RetroArch |
+| | v2 | mGBA | SkyEmu | DuckStation | RetroArch |
 |---|---|---|---|---|---|
 | **Memory** | 97 MB | 72 MB | 197 MB | 40 MB | 88 MB |
 | **Processes** | 7 (6 are WebView2) | 1 | 1 | 1 | 1 |
 | **On disk** | 11 MB | 50 MB | 32 MB | 179 MB | 554 MB |
 
-With LeafGreen running, Ferroboy (the 8 December build) used 125 MB: 23 MB its
+With LeafGreen running, v2 (the 8 December build) used 125 MB: 23 MB its
 own process, about 100 MB WebView2.
 
 ## mGBA (seen in use)
 
 - **Window:** the normal Windows title bar with a menu bar (File, Emulation,
   Audio/Video, Tools); the library and the game screen swap in the same window,
-  as in Ferroboy.
+  as in v2.
 - **Size:** Audio/Video → Frame size 1×–6× sets whole-step sizes from a menu.
   Dragging an edge is free; "Lock aspect ratio" and "Force integer scaling" are
   options, and odd sizes get bars around the picture instead of snapping.
 - **Menus:** everything is a menu item, for power users and developers
-  (debugger, scripting, e-Reader, Dolphin link). Worth noting for Ferroboy:
+  (debugger, scripting, e-Reader, Dolphin link). Worth noting for Dpad:
   **save states** (Shift+F10 / F10, quick slots), **rewind** (~), Recent games,
   **Make portable**, View logs.
 - **Settings:** a separate dialog with a list of 15 sections on the left;
   changes apply on OK/Apply (Cancel undoes them). It exposes technical choices
-  (audio driver, buffer, sample rate, display driver, frameskip) that Ferroboy
+  (audio driver, buffer, sample rate, display driver, frameskip) that v2
   decides for you. Worth noting: **Fast forward volume** (its own volume while
   fast-forwarding) and **Interframe blending** (mixes each frame with the last,
   like the GBA's slow screen; some games flicker sprites to fake transparency).
 - **Settings → Interface:** the library as a list or tree, shown only "when no
   game open". Pause and/or mute separately **when inactive** and **when
-  minimised** (Ferroboy always pauses when it loses focus). **Suspend
+  minimised** (v2 always pauses when it loses focus). **Suspend
   screensaver** while playing: with a pad, Windows sees no input and can blank
-  the screen or sleep; Ferroboy v2 now does it too (added during this study). **Allow opposing
+  the screen or sleep; v2 now does it too (added during this study). **Allow opposing
   directions** (Left + Right together; off by default, as some games break).
   FPS in the title bar; **on-screen messages** ("State saved" and the like).
 
@@ -76,7 +76,7 @@ own process, about 100 MB WebView2.
   list. The empty list says what to do: "Add a folder, or drag one here, to
   choose where your games are stored."
 - **Wizard, Controller Setup page:** the keyboard works by default, but a pad
-  must be mapped first ("Automatic Mapping", one button per port); Ferroboy's
+  must be mapped first ("Automatic Mapping", one button per port); v2's
   pads work when plugged in. A **pause menu** opens in the game with one key
   (Escape, changeable): save/load state, settings and more without a mouse.
 - **Wizard, Graphics Setup page:** eight drop-downs and two checkboxes
@@ -111,7 +111,7 @@ own process, about 100 MB WebView2.
 - **Top bar:** always there, in and out of a game: menu on the left; rewind,
   slow motion (hourglass), play/pause and fast forward in the middle; volume on
   the right. Icons only, with no names.
-- **Saves:** `<game>.sav` beside the ROM, as mGBA does; Ferroboy's are apart, in
+- **Saves:** `<game>.sav` beside the ROM, as mGBA does; v2's are apart, in
   `saves\`, so the emulators don't touch each other's.
 - **Menu in a game:** a panel on the left, with the game still in view beside
   it, so a display setting shows on the game at once. But it is one very long
@@ -159,7 +159,7 @@ own process, about 100 MB WebView2.
   blending.
 - **Agreed (2026-12-18):** **one interface** for mouse, keyboard and pad, every
   screen fully usable with a pad, plus a **full-screen button** for playing on a
-  TV. No separate Big Picture mode (DuckStation has two interfaces; Ferroboy has
+  TV. No separate Big Picture mode (DuckStation has two interfaces; v2 has
   few enough screens for one).
 - **Agreed (2026-12-18):** the Library stays **a grid of covers only**, no list
   view; search and sorting find a game. A list can come later if a collection

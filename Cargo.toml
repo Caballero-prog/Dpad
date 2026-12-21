@@ -16,8 +16,8 @@ opt-level = 1
 opt-level = 3
 
 # https://tauri.app/concept/size/#cargo-configuration
-# No `panic = "abort"`: the crash guard (FerroBoy's docs/PLAN.md, section 8) needs
-# panics to unwind so it can catch them and keep the app running.
+# No `panic = "abort"`: the crash guard (`Running::run` in src-tauri/src/game.rs)
+# needs panics to unwind so it can catch them and keep the app running.
 [profile.release]
 codegen-units = 1
 lto = true

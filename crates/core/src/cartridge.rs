@@ -24,8 +24,8 @@ const HEADER_END: usize = 0xC0;
 const FIXED_VALUE_OFFSET: usize = 0xB2;
 const FIXED_VALUE: u8 = 0x96;
 
-/// Why a file can't be loaded. The messages are the Library's "can't open"
-/// reasons (FerroBoy's docs/PLAN.md, section 5).
+/// Why a file can't be loaded. The messages are shown when a game can't be
+/// opened, so they are plain sentences.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum LoadError {
     /// Shorter than a GBA header.

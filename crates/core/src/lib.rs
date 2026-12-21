@@ -4,8 +4,8 @@
 //! produces frames, audio samples and save data. The app (`src-tauri`) and
 //! the headless runner (`crates/cli`) are its only users.
 //!
-//! Design and hardware notes: docs/PLAN.md (section 7) and docs/v1-notes.md
-//! in FerroBoy, the project this core comes from.
+//! Hardware reference: GBATEK (problemkaputt.de/gbatek.htm). The core was
+//! first written for v2 and kept for Dpad (docs/plan.md).
 //!
 //! How the parts fit:
 //! - [`Gba`] owns the [`cpu::Cpu`] and the [`bus::Bus`].

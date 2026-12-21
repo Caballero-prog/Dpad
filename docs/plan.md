@@ -2,7 +2,7 @@
 
 Started 2026-12-18. What goes in is in [emulator-study.md](emulator-study.md)
 ("What v3 takes"); what to do differently is in [v2-notes.md](v2-notes.md).
-Dpad is v3 of Ferroboy, and the only copy of
+Dpad is the third version of this emulator (v1 and v2 were learning builds), and the only copy of
 this plan is here. It keeps Tauri + CSS and is Windows only. **Rule: keep it simple.**
 
 **The design** (the user, 2026-12-19) is three pages of the
@@ -25,7 +25,7 @@ icons and colours. Its older "v3 ..." pages no longer count. Pictures:
 - "D-pad" is an everyday gaming word, so the app is hard to find by name alone:
   call it "Dpad, a GBA emulator" where people will look for it.
 - The name goes on the app ID, settings folder, installer and updates. They must
-  differ from Ferroboy's, so both can be installed side by side.
+  differ from v2's, so both can be installed side by side.
 
 ## Layout
 
@@ -172,7 +172,7 @@ before leaving out anything v2 had, ask.
 Keep v2's core and its tests, rebuild only the app (2026-12-18).
 
 - **Smoother sound:** done in v2's core 2026-12-18, checked by the user. See
-  FerroBoy's docs/PLAN.md, after the core milestones.
+  v2's own plan, after the core milestones.
 - **The faint hum is the game's own** (2026-12-18): the user hears the same in
   mGBA. Nothing to fix; no filter added.
 - **Save states:** built 2026-12-19 (`crates/core/src/state.rs`). After loading,

@@ -2,7 +2,7 @@
 
 v2 (Svelte 5 + Tauri 2 + a new Rust core, December 2026) is the second learning
 build. v3 (Dpad) starts from this page. These are lessons, not plans: where this
-page and [plan.md](plan.md) differ, the plan is right. v1-notes.md, in FerroBoy's docs, is the same for v1.
+page and [plan.md](plan.md) differ, the plan is right. v1 had a page like this one too.
 
 ## What v2 reached
 
@@ -29,7 +29,7 @@ page and [plan.md](plan.md) differ, the plan is right. v1-notes.md, in FerroBoy'
 
 | What we did | What we should have done |
 |---|---|
-| Built the data path `%APPDATA%\Ferroboy` by hand | Tauri's `app_data_dir`. The installer's "Delete app data" would have worked as shipped, with no NSIS hook. |
+| Built the data path in `%APPDATA%` by hand | Tauri's `app_data_dir`. The installer's "Delete app data" would have worked as shipped, with no NSIS hook. |
 | A frameless window in the Library: our own title bar, drag areas, window buttons | The normal Windows frame (or Tauri's overlay style) wherever we don't need a custom one. The Player is the one place a custom bar earns its keep. |
 | The pad in the Library pretends to be a keyboard (fake key presses, plus a click fallback) | A small focus model of its own (stops, move, activate) that keys and pad both drive. |
 | Icons and installer pictures made by screenshotting HTML in headless Edge, a hand-written `.ico` writer, BMPs through PowerShell | Draw the icon once as SVG and install one small image tool. The "no extra installs" rule cost more than the install. |
@@ -40,7 +40,7 @@ page and [plan.md](plan.md) differ, the plan is right. v1-notes.md, in FerroBoy'
 
 **The pattern:** most of the bending came from taking the harder custom route to
 get a look or avoid an install. **Rule for v3: use the framework's default way
-first; go custom only for what makes Ferroboy Ferroboy** (the handheld, the core).
+first; go custom only for what makes the emulator itself** (the handheld, the core).
 
 ## No one-off exceptions
 
@@ -73,7 +73,7 @@ added in code. If a special case seems needed, ask first.
 ## Process
 
 1. **Claude couldn't see the app** for most of v2, so every visual question went
-   through the user. Late in v2 it got screenshots of Ferroboy's own window
+   through the user. Late in v2 it got screenshots of v2's own window
    (`PrintWindow`, never the whole screen, no synthetic input). This should be there from day one.
 2. **No git, again.** v1 listed it as a mistake and v2 repeated it: no diffs, no
    undo, hand-made backups. v3 starts with git.
