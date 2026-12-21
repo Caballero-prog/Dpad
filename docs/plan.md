@@ -347,7 +347,7 @@ trying it, and a pause.
 | 8 (built 2026-12-19) | **Gamepad** on every screen, with button hints | The whole app works with only a pad |
 | 9a (built 2026-12-21) | **Installer:** for the Windows user only, no admin; version 1.0.0 | Dpad installs, starts from the Start menu, and uninstalls without touching the games or saves |
 | 9b (built 2026-12-21) | **Updates:** the signing key, the Update button and the "Look for updates" switch; version 1.3.0 | A signed installer and its signature are built |
-| 9c | **The first release** on GitHub, then a test update (1.3.1) | An installed 1.3.0 shows "Update to 1.3.1" and updates itself |
+| 9c (done 2026-12-21) | **The first release** on GitHub, then a test update (1.3.1) | An installed 1.3.0 shows "Update to 1.3.1" and updates itself (the user confirmed) |
 
 **The new design** (agreed 2026-12-19), one screen at a time. After each, the user
 compares it with its drawing before the next one starts.
